@@ -11,7 +11,7 @@ serial communication between laptop and Arduinos -->
     </node>
 
     <!-- Start IMU -->
-    <include file="$(find mecanum)/launch/WitIMU.launch"/>
+    <include file="$(find vcfm-mecanum)/launch/WitIMU.launch"/>
 
     <!-- Start RPLIDAR -->
     <include file="$(find rplidar_ros)/launch/rplidar_a1.launch"/>
@@ -19,17 +19,17 @@ serial communication between laptop and Arduinos -->
     <node pkg="tf" type="static_transform_publisher" name="base_to_laser_broadcaster" args="0 0 0 0 0 0 base_footprint laser 100"/>
 
     <!-- Transform listener for robot transform in the map being created -->
-    <node name="Tf_listener" pkg="mecanum" type="Tf_Listener.py" >
+    <node name="Tf_listener" pkg="vcfm-mecanum" type="Tf_Listener.py" >
     </node>
 
     <!-- Start script for publishing odometry data from encoder outputs -->
-    <node name="RoboClaw_Encodometry" pkg="mecanum" type="RoboClaw_Encodometry.py" >
+    <node name="RoboClaw_Encodometry" pkg="vcfm-mecanum" type="RoboClaw_Encodometry.py" >
     </node>
 
     <!-- This node publishes the odometry data from the POZYX system -->
-    <node pkg="mecanum" type="Pozyx_odometry.py" name="Pozyx_node" output="screen"/>
+    <node pkg="vcfm-mecanum" type="Pozyx_odometry.py" name="Pozyx_node" output="screen"/>
 
     <!-- Start SLAM -->
-    <include file="$(find mecanum)/launch/HectorSlam.launch"/>
+    <include file="$(find vcfm-mecanum)/launch/HectorSlam.launch"/>
     
 </launch>

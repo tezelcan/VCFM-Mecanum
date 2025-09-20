@@ -13,9 +13,9 @@
   <!-- Necessary for the laser scans to come up in rviz -->
   <node pkg="tf" type="static_transform_publisher" name="map_to_laser" args="0 0 0 0 0 0 1 map laser 100" />
   
-  <node name="rviz" pkg="rviz" type="rviz" respawn="false" args="-d $(find mecanum)/rviz/Hokuyo.rviz"/>
+  <node name="rviz" pkg="rviz" type="rviz" respawn="false" args="-d $(find vcfm-mecanum)/rviz/Hokuyo.rviz"/>
  
   <!-- Lidar Data To Text File -->
-  <node name="LidarDataToTextFileNode" pkg="mecanum" type="LidarDataToTextFile.py" />
+  <node name="LidarDataToTextFileNode" pkg="vcfm-mecanum" type="LidarDataToTextFile.py" />
 
 </launch>

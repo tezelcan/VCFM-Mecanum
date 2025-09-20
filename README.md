@@ -17,17 +17,14 @@ This repository contains the complete implementation of a Variable Contact Force
 - **Comprehensive Data Logging**: Automatic experiment data collection and visualization
 
 ## Repository Structure
-
+```
 vcfm-mecanum/
-├── ros_ws/ # ROS workspace containing all nodes and scripts
-│ └── src/mecanum/
-│ ├── launch/ # Launch files for different configurations
-│ ├── src/ # Python ROS nodes
-│ ├── arduino/ # Arduino code for motor controllers
-│ └── rviz/ # RViz configuration files
+├──  arduino/ # Arduino code for motor controllers
+├──  launch/ # Launch files for different configurations
+├──  rviz/ # RViz configuration files
 ├── simulink/ # MATLAB/Simulink models and scripts
-├── experimental_videos/ # Links to experimental demonstration videos
-└── README.md
+├──  src/ # Python ROS nodes
+```
 
 ## System Architecture
 
@@ -96,19 +93,16 @@ sudo apt install ros-noetic-hector-slam \
 
 ```bash
 # Create and initialize catkin workspace
-mkdir -p ~/vcfm_ws/src
-cd ~/vcfm_ws/src
+mkdir -p ~/ros_ws/src
+cd ~/ros_ws/src
 catkin_init_workspace
 
 # Clone this repository
 git clone <repository-url> vcfm-mecanum
 cd vcfm-mecanum
 
-# Copy ROS package to workspace
-cp -r ros_ws/src/mecanum ~/vcfm_ws/src/
-
 # Build workspace
-cd ~/vcfm_ws
+cd ~/ros_ws
 catkin_make
 source devel/setup.bash
 ```
@@ -116,11 +110,7 @@ source devel/setup.bash
 ### 3. Python Dependencies
 
 ```bash
-# Install pypozyx
-pip3 install pypozyx
-
-# Install additional Python packages
-pip3 install pyserial scipy
+pip3 install -r requirements.txt
 ```
 
 ### 4. Hardware Setup (Optional)
@@ -179,10 +169,10 @@ Update the serial port paths in the launch files according to your hardware setu
 #### 1. Launch ROS System
 ```bash
 # Source the workspace
-source ~/vcfm_ws/devel/setup.bash
+source ~/ros_ws/devel/setup.bash
 
 # Launch all sensors and nodes
-roslaunch mecanum Experiment.launch
+roslaunch vcfm-mecanum Experiment.launch
 ```
 
 This will start:
@@ -247,7 +237,7 @@ For experiments requiring stationary ground truth reference:
 
 ```bash
 # Launch Hokuyo system separately
-roslaunch mecanum HokuyoRviz.launch
+roslaunch vcfm-mecanum HokuyoRviz.launch
 ```
 
 ## Control Models

@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="2">
-  <name>mecanum</name>
+  <name>vcfm-mecanum</name>
   <version>1.0.0</version>
-  <description>The mecanum package</description>
+  <description>The VCFM-Mecanum package for Variable Contact Forces Model Mecanum-wheeled mobile robot</description>
 
   <maintainer email="tezel.can@yahoo.com">Can Tezel</maintainer>
 

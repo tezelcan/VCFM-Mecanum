@@ -1,6 +1,6 @@
 <launch>
 
-    <node pkg="mecanum" type="WitROS.py" name="imu" output="screen">
+    <node pkg="vcfm-mecanum" type="WitROS.py" name="imu" output="screen">
         <param name="port"               type = "str"    value="/dev/ttyUSB_IMU"/>
         <param name="baud"               type = "int"    value="9600"/>
     </node>
