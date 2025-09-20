@@ -22,7 +22,7 @@ vcfm-mecanum/
 ├──  arduino/ # Arduino code for motor controllers
 ├──  launch/ # Launch files for different configurations
 ├──  rviz/ # RViz configuration files
-├── simulink/ # MATLAB/Simulink models and scripts
+├──  simulink/ # MATLAB/Simulink models and scripts
 ├──  src/ # Python ROS nodes
 ```
 
