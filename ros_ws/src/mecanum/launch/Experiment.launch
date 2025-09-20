@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- MAIN.launch: For experimental testing using RPLIDAR to map its environment for position and allowing
+serial communication between laptop and Arduinos -->
+<launch>
+
+    <!-- ROS_Serial Connection -->
+    <!-- The Arduino thats connected to the Roboclaws  -->
+    <node pkg="rosserial_python" type="serial_node.py" name="ROBOCLAW_DOUBLE_ARDUINO" output="screen">
+        <param name="port" value="/dev/ttyUSB_DCMARDUINO" />
+        <param name="baud" value="57600" />
+    </node>
+
+    <!-- Start IMU -->
+    <include file="$(find mecanum)/launch/WitIMU.launch"/>
+
+    <!-- Start RPLIDAR -->
+    <include file="$(find rplidar_ros)/launch/rplidar_a1.launch"/>
+
+    <node pkg="tf" type="static_transform_publisher" name="base_to_laser_broadcaster" args="0 0 0 0 0 0 base_footprint laser 100"/>
+
+    <!-- Transform listener for robot transform in the map being created -->
+    <node name="Tf_listener" pkg="mecanum" type="Tf_Listener.py" >
+    </node>
+
+    <!-- Start script for publishing odometry data from encoder outputs -->
+    <node name="RoboClaw_Encodometry" pkg="mecanum" type="RoboClaw_Encodometry.py" >
+    </node>
+
+    <!-- This node publishes the odometry data from the POZYX system -->
+    <node pkg="mecanum" type="Pozyx_odometry.py" name="Pozyx_node" output="screen"/>
+
+    <!-- Start SLAM -->
+    <include file="$(find mecanum)/launch/HectorSlam.launch"/>
+    
+</launch>
